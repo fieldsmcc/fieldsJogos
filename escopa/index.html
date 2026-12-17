@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#1a5c3a" />
+<title>Fields Development — Jogos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/escopa.css" />
+<link rel="manifest" href="/manifest.json" />
+</head>
+<body>
+<div class="container">
+<button class="btn-som" id="btn-som" type="button">🔊</button>
+<button id="btn-instalar" type="button" style="display:none;">📲 Instalar App</button>
+<main id="tela-home" class="tela-screen ativa">
+<div class="home-topo">
+<button class="icon-btn" id="btn-historico" type="button">📊</button>
+<button class="icon-btn" id="btn-ranking" type="button">🏆</button>
+<button class="icon-btn" id="btn-ajuda" type="button">❓</button>
+<button class="icon-btn" id="btn-perfil" type="button">
+<svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="8" r="4" fill="currentColor"></circle><path d="M3 22v-3a9 9 0 0 1 18 0v3" fill="currentColor"></path></svg>
+</button>
+</div>
+<header class="home-logo">
+<div class="logo-titulo">Fields</div>
+<div class="logo-subtitulo">Development</div>
+<p class="tagline">Jogos para se divertir<br />com Familiares e Amigos</p>
+</header>
+<div class="games-grid">
+<button class="game-card" data-jogo="escopa" type="button"><span class="card-inner"><div class="game-art art-escopa"></div><span class="game-title">Escopa de 15</span></span></button>
+<button class="game-card" data-jogo="sueca" type="button"><span class="card-inner"><div class="game-art art-sueca"></div><span class="game-title">Sueca</span></span></button>
+<button class="game-card" data-jogo="copas" type="button"><span class="card-inner"><div class="game-art art-copas"></div><span class="game-title">Copas Fora</span></span></button>
+<button class="game-card" data-jogo="domino" type="button"><span class="card-inner"><div class="game-art art-domino"></div><span class="game-title">Dominó</span></span></button>
+</div>
+</main>
+<section id="tela-lobby" class="tela-screen" style="display: none">
+<button class="btn-voltar" id="btn-voltar" type="button">← Voltar</button>
+<h1>🃏 ESCOPA DE 15</h1>
+<p>Jogo de cartas - Multiplayer Online</p>
+<div id="tela-inicial">
+<h2>Bem-vindo!</h2>
+<div class="opcoes-inicio">
+<button id="btn-criar-sala" type="button">CRIAR NOVA SALA</button>
+<div class="separador">OU</div>
+<div class="entrar-sala">
+<input type="text" id="codigo-sala" placeholder="Código da sala (ex: ABC123)" />
+<button id="btn-entrar-sala" type="button">ENTRAR NA SALA</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+
+<!-- Mostra o lobby imediatamente ao chegar pela central, sem depender do módulo Firebase. -->
+<script>
+  if (new URLSearchParams(location.search).get("abrir") === "escopa") {
+    document.getElementById("tela-home").style.display = "none";
+    document.getElementById("tela-lobby").style.display = "flex";
+  }
+</script>
+
+<div id="modal-historico" class="modal-construcao" style="display: none;"><div class="modal-box modal-historico-box"><h2>📊 Histórico de Partidas</h2><div id="lista-historico" class="lista-historico"><p>Carregando...</p></div><button class="btn-fechar-modal" id="btn-fechar-historico" type="button">Fechar</button></div></div>
+<div id="modal-ranking" class="modal-construcao" style="display: none;"><div class="modal-box modal-ranking-box"><h2>🏆 Ranking Global</h2><div id="lista-ranking" class="lista-ranking"><p>Carregando...</p></div><button class="btn-fechar-modal" id="btn-fechar-ranking" type="button">Fechar</button></div></div>
+<div id="modal-ajuda" class="modal-construcao" style="display: none;"><div class="modal-box modal-ajuda-box"><h2>❓ Como Jogar Escopa de 15</h2><div class="conteudo-ajuda">
+<h3>🎯 Objetivo</h3><p>Capturar cartas da mesa que somem 15 pontos com uma carta da sua mão. O primeiro a atingir o limite vence!</p>
+<h3>🃏 Valor das Cartas</h3><ul><li><strong>Ás</strong> = 1</li><li><strong>2 a 7</strong> = valor nominal</li><li><strong>Dama (Q)</strong> = 8</li><li><strong>Valete (J)</strong> = 9</li><li><strong>Rei (K)</strong> = 10</li></ul>
+<h3>🎮 Como Jogar</h3><ol><li>Selecione uma carta da sua mão</li><li>Selecione cartas da mesa que, com a da mão, somem 15</li><li>Clique em "CONFIRMAR CAPTURA"</li><li>Se não puder capturar, clique em "DESCARTAR CARTA"</li></ol>
+<h3>🏅 Pontuação da Rodada</h3><ul><li><strong>Escopa</strong>: limpar a mesa = 1 pt</li><li><strong>Mais Ouros</strong> = 1 pt</li><li><strong>Mais Cartas</strong> = 1 pt</li><li><strong>Mais Setes</strong> = 1 pt</li><li><strong>Ás ♦ / 7 ♦ / Rei ♦</strong> = 1 pt cada</li></ul>
+</div><button class="btn-fechar-modal" id="btn-fechar-ajuda" type="button">Entendi!</button></div></div>
+<div id="modal-perfil" class="modal-construcao" style="display: none;"><div class="modal-box modal-perfil-box"><h2>👤 Meu Perfil</h2><div class="perfil-info"><label for="input-nome-jogador">Seu nome:</label><input type="text" id="input-nome-jogador" placeholder="Digite seu nome" maxlength="20" /><button id="btn-salvar-nome" type="button">💾 Salvar</button></div><div class="perfil-estatisticas"><h3>📈 Estatísticas</h3><div id="estatisticas-jogador"><p>Carregando...</p></div></div><button class="btn-fechar-modal" id="btn-fechar-perfil" type="button">Fechar</button></div></div>
+
+<div id="chat-container" style="display: none;">
+<div id="chat-header"><span>💬 Chat da Sala</span><div class="chat-header-botoes"><button id="btn-emoji-chat" type="button">😊</button><button id="btn-toggle-chat" type="button">−</button></div></div>
+<div id="emoji-selector" style="display: none;"><div class="emoji-grid">
+<button type="button" data-emoji="👍">👍</button><button type="button" data-emoji="😂">😂</button><button type="button" data-emoji="🎉">🎉</button><button type="button" data-emoji="🔥">🔥</button><button type="button" data-emoji="❤️">❤️</button><button type="button" data-emoji="😎">😎</button><button type="button" data-emoji="🤔">🤔</button><button type="button" data-emoji="😱">😱</button><button type="button" data-emoji="🃏">🃏</button><button type="button" data-emoji="🏆">🏆</button><button type="button" data-emoji="💪">💪</button><button type="button" data-emoji="👏">👏</button>
+</div></div>
+<div id="chat-messages"></div>
+<div id="chat-input-area"><input type="text" id="chat-input" placeholder="Digite uma mensagem..." maxlength="200" /><button id="btn-enviar-chat" type="button">📤</button></div>
+</div>
+
+<script type="module" src="./escopa.js"></script>
+</body>
+</html>
+

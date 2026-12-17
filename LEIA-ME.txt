@@ -1,0 +1,14 @@
+FIELDS DEVELOPMENT — ESTRUTURA INICIAL
+
+A página inicial foi ajustada para recuperar o visual antigo: logotipo dourado, fundo verde escuro e quatro cartões com moldura dourada e arte dos jogos.
+
+IMPORTANTE: para os desenhos dos quatro jogos aparecerem nos cartões, copie o arquivo original "fields-game-tiles.jpg" para a pasta "assets". Esse arquivo não veio junto com os arquivos enviados até agora. O restante do layout já está preparado para ele.
+
+Estrutura:
+- index.html: página inicial e seleção dos jogos.
+- css/principal.css: visual da página inicial.
+- escopa/: jogo Escopa separado em HTML e JavaScript.
+- sueca/, copas/, domino/: páginas reservadas para os próximos jogos.
+- css/escopa.css: estilos do jogo Escopa.
+
+A lógica original da Escopa foi separada em escopa/escopa.js. Esta organização ainda precisa ser testada no navegador antes de substituir a versão publicada no Vercel.
